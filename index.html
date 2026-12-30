@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Lakshi (Lavanya)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cinematic Diary Opening Screen -->
+  <div id="diary-opening" aria-label="Vintage diary opening" tabindex="-1">
+    <div class="diary-perspective">
+      <div class="diary-cover">
+        <div class="diary-leather-texture">
+          <img class="cover-image" src="1st%20page.png" alt="Lakshi diary cover">
+          <h1 class="diary-title">For Lakshi (Lavanya)</h1>
+          <button id="open-diary" class="open-btn" type="button" aria-label="Open Diary">OPEN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Diary Book -->
+  <main id="diary-book" aria-label="Love Diary" tabindex="0" hidden>
+    <div class="book-binding"></div>
+    <div class="book-pages">
+      <!-- Pages will be injected by JS for full control and animation -->
+    </div>
+    <!-- Navigation Arrows (vintage style, not standard buttons) -->
+    <div class="nav-arrow nav-prev" id="nav-prev" aria-label="Previous Page" tabindex="0"></div>
+    <div class="nav-arrow nav-next" id="nav-next" aria-label="Next Page" tabindex="0"></div>
+  </main>
+
+  <!-- Audio for final confession -->
+  <audio id="confession-audio" src="lakshii%20audio.mpeg" preload="auto"></audio>
+
+  <!-- Background Music (optional, can be replaced) -->
+  <audio id="bgm" src="music.mp3" loop preload="none"></audio>
+
+  <!-- Modern Love Letter Screen -->
+  <section id="love-page" aria-label="Love letter" hidden>
+    <div class="love-orb orb-one"></div>
+    <div class="love-orb orb-two"></div>
+    <article class="love-card">
+      <p class="love-eyebrow">TO MY FAVORITE PERSON</p>
+      <h2>Lavanya</h2>
+      <p class="love-quote">“Nee en life-la vandha small moment illa, ithu en life full-a maarina biggest feeling.”</p>
+      <div class="love-divider"><span>♥</span></div>
+      <p class="love-copy">
+        Ennoda thoughts-la irundhu unna remove panna mudiyaadhu. En past-a vittu vaikka mudiyadhu.
+        Aana unna love pannuradhu en life-la nalla irukkum decision.
+      </p>
+      <p class="love-signature">Always &amp; forever, with love</p>
+      <button id="love-reveal" type="button">Tap for a secret</button>
+      <p id="love-secret" aria-live="polite">I Love You, Lakshi. Forever and ever. 🤍</p>
+    </article>
+  </section>
+
+  <!-- JS -->
+  <script src="script%20.js"></script>
+</body>
+</html>
