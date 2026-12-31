@@ -4,6 +4,11 @@
 // --- Diary Content (original wording, split by page) ---
 const diaryPages = [
   {
+    type: 'nickname',
+    title: 'A Little Upgrade?',
+    content: ''
+  },
+  {
     type: 'normal',
     title: 'The Beginning',
     content: `Lakshiii na en ipdi unnaku addict ananu therilaa.....🥺 en ipdila nadakuthunu kuda ennaku therilaa...😭 i wishhhh un 1st luv nana iruthurukalammm😩...unna nane 1st meet pannirukalam...unkudaa nane iruthurukalam lakshiima😩😭😫😔 but fate had another plann....🥹 nanum seri un thought la Iruka kudathu yosika kudathunu dhan nenapennn ana..........🥺 engaiyo adhu enna yosichi azha vekkura alavuku pannuthuu 😭 munnadila game veladuven ivagakuda appo ethuvum yosikamaten ana ipo apdi Iruka mudila 🥺 appo dhan ennake purijichu enake theriyama unna avlo luv panranu...reason illama azhaa varuthuu😭`
@@ -83,6 +88,7 @@ const confessionAudio = document.getElementById('confession-audio');
 const bgm = document.getElementById('bgm');
 
 let currentPage = 0;
+let navigationReadyAt = 0;
 let confessionTimer = null;
 let confessionReplayBtn = null;
 
@@ -130,6 +136,25 @@ function renderPages() {
       content += `<div class="confession-glow" id="confession-text"></div>`;
       if (page.content) content += `<p class="confession-final">${page.content}</p>`;
       content += `<button class="confession-replay" id="confession-replay" style="display:none">Replay Confession</button>`;
+    } else if (page.type === 'nickname') {
+      content += `<section class="nickname-intro" aria-label="Nickname surprise">
+        <img class="nickname-gif" src="inside%20pg.gif" alt="" aria-hidden="true">
+        <div class="nickname-copy">
+          <p class="nickname-question">Lavanya-ku oru cute upgrade pannalama? 🤭</p>
+          <p class="nickname-prompt">Unakkaga oru pudhu nickname vechiruken... therinjukanuma?</p>
+          <div class="nickname-options">
+            <button type="button" data-nickname-action="yes">Yes, sollu!</button>
+            <button type="button" data-nickname-action="no">No... hint kudu</button>
+          </div>
+          <p class="nickname-response" aria-live="polite" hidden></p>
+          <div class="nickname-guess" hidden>
+            <label class="sr-only" for="nickname-guess-input">Your nickname guess</label>
+            <input id="nickname-guess-input" type="text" placeholder="Un guess..." autocomplete="off">
+            <button type="button" data-nickname-action="reveal">Reveal</button>
+          </div>
+          <p class="nickname-result" aria-live="polite" hidden><strong>Ammulu 🤎</strong></p>
+        </div>
+      </section>`;
     } else {
       content += page.content;
     }
@@ -142,8 +167,8 @@ function renderPages() {
 }
 
 // --- Page Navigation ---
-function showPage(idx, instant = false) {
-  currentPage = Math.max(0, Math.min(diaryPages.length - 1, idx));
+function displayPage(idx) {
+  currentPage = idx;
   const pages = bookPages.querySelectorAll('.diary-page');
   pages.forEach((p, i) => {
     p.classList.toggle('active', i === currentPage);
@@ -155,6 +180,21 @@ function showPage(idx, instant = false) {
   // Arrow visibility
   navPrev.style.visibility = currentPage === 0 ? 'hidden' : 'visible';
   navNext.style.visibility = currentPage === diaryPages.length - 1 ? 'hidden' : 'visible';
+}
+
+function showPage(idx, instant = false) {
+  const nextPage = Math.max(0, Math.min(diaryPages.length - 1, idx));
+  if (!instant && Date.now() < navigationReadyAt) return;
+  if (!instant && nextPage !== currentPage) {
+    navigationReadyAt = Date.now() + 1000;
+    diaryBook.classList.add('is-page-transitioning');
+    setTimeout(() => {
+      displayPage(nextPage);
+      diaryBook.classList.remove('is-page-transitioning');
+    }, 750);
+    return;
+  }
+  displayPage(nextPage);
 }
 navPrev.onclick = () => showPage(currentPage - 1);
 navNext.onclick = () => showPage(currentPage + 1);
@@ -192,6 +232,39 @@ bookPages.addEventListener('click', e => {
 bookPages.addEventListener('keydown', e => {
   if (e.target.classList.contains('diary-page-corner') && (e.key === 'Enter' || e.key === ' ')) {
     e.target.click();
+  }
+});
+bookPages.addEventListener('click', e => {
+  const action = e.target.closest('[data-nickname-action]');
+  if (!action) return;
+
+  const intro = action.closest('.nickname-intro');
+  if (!intro || !intro.closest('.diary-page').classList.contains('active')) return;
+
+  const response = intro.querySelector('.nickname-response');
+  const guess = intro.querySelector('.nickname-guess');
+  const result = intro.querySelector('.nickname-result');
+
+  function revealNickname() {
+    intro.closest('.diary-page').classList.add('nickname-revealed');
+    response.hidden = true;
+    guess.hidden = true;
+    result.hidden = false;
+  }
+
+  if (action.dataset.nicknameAction === 'yes') {
+    intro.querySelector('.nickname-options').hidden = true;
+    response.textContent = 'Guess iruka? 😊';
+    response.hidden = false;
+    guess.hidden = false;
+    intro.querySelector('#nickname-guess-input').focus();
+  } else if (action.dataset.nicknameAction === 'no') {
+    intro.querySelector('.nickname-options').hidden = true;
+    response.textContent = 'Hint: Un amma unna epdi koopduvaanga?';
+    response.hidden = false;
+    setTimeout(revealNickname, 900);
+  } else if (action.dataset.nicknameAction === 'reveal') {
+    revealNickname();
   }
 });
 
