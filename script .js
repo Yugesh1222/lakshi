@@ -33,7 +33,8 @@ const diaryPages = [
   {
     type: 'normal',
     title: 'The Distance',
-    content: `and somehow ippo feel aguthu ippo unnaku apdi illanuuuu😫😫 but pathilala unna vitutu pogamaten...as long as I exist u will be always loved by mee...🤎`
+    content: `and somehow ippo feel aguthu ippo unnaku apdi illanuuuu😫😫but pathilala unna vitutu pogamaten...hope ne solamatenu but neeye oneday solluvanu nenauren apdiye nee sonnalum unna vitu na pogamaten...ennaku unkitta ego,selfrespect or anything adhu ethume illa...na unna vitu ponumnu nee enna evlo kevalama treat pannalum i won't...as long as I exist u will be always loved by mee...🤎
+`
   },
   {
     type: 'sai-baba',
